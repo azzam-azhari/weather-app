@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+/* (Opsional) definisikan token tema v4 di sini */
+@theme {
+  /* supaya class `shadow-soft` tersedia */
+  --shadow-soft: 0 10px 25px rgb(0 0 0 / 0.08);
+}
+
+/* Taruh utilitas kustom Anda dalam layer agar urutan cascade rapi */
+@layer components {
+  .card {
+    @apply rounded-2xl bg-white/10 backdrop-blur border border-white/10 shadow-soft;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    @apply outline-none ring-2 ring-cyan-400 ring-offset-2 ring-offset-slate-900;
+  }
+}
